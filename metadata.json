@@ -1,0 +1,8 @@
+{
+  "name": "Remix Raja Rasa Expense",
+  "description": "Sistem Pengajuan, Approval, Pencairan Dana \u0026 LPJ — PT Raja Rasa Kuliner",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}

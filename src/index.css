@@ -1,0 +1,197 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --font-sans: "Plus Jakarta Sans", ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+
+  /* Semantic surfaces & neutrals */
+  --color-canvas: var(--token-canvas);
+  --color-surface: var(--token-surface);
+  --color-surface-muted: var(--token-surface-muted);
+  --color-surface-hover: var(--token-surface-hover);
+  --color-line: var(--token-border);
+  --color-line-strong: var(--token-border-strong);
+  --color-ink: var(--token-text);
+  --color-ink-muted: var(--token-text-muted);
+
+  /* Brand (#DC2626 solid in both light & dark; #F87171 strictly for dark text/icons) */
+  --color-brand: var(--token-brand);
+  --color-brand-hover: var(--token-brand-hover);
+  --color-brand-soft: var(--token-brand-soft);
+  --color-brand-text: var(--token-brand-text);
+
+  /* Semantic state colors */
+  --color-danger: var(--token-danger);
+  --color-danger-bg: var(--token-danger-bg);
+  --color-danger-border: var(--token-danger-border);
+  --color-danger-text: var(--token-danger-text);
+
+  --color-info: var(--token-info);
+  --color-info-bg: var(--token-info-bg);
+  --color-info-border: var(--token-info-border);
+  --color-info-text: var(--token-info-text);
+
+  --color-success: var(--token-success);
+  --color-success-bg: var(--token-success-bg);
+  --color-success-border: var(--token-success-border);
+  --color-success-text: var(--token-success-text);
+
+  --color-warning: var(--token-warning);
+  --color-warning-bg: var(--token-warning-bg);
+  --color-warning-border: var(--token-warning-border);
+  --color-warning-text: var(--token-warning-text);
+
+  /* Radius scale */
+  --radius-card: 0.75rem;
+  --radius-control: 0.5rem;
+  --radius-modal: 0.875rem;
+}
+
+:root {
+  --token-canvas: #F4F6F9;
+  --token-surface: #FFFFFF;
+  --token-surface-muted: #F8FAFC;
+  --token-surface-hover: #F1F5F9;
+  --token-border: #E2E8F0;
+  --token-border-strong: #CBD5E1;
+  --token-text: #0F172A;
+  --token-text-muted: #475569;
+
+  --token-brand: #DC2626;
+  --token-brand-hover: #B91C1C;
+  --token-brand-soft: #FEF2F2;
+  --token-brand-text: #DC2626;
+
+  --token-danger: #DC2626;
+  --token-danger-bg: #FEF2F2;
+  --token-danger-border: #FECACA;
+  --token-danger-text: #B91C1C;
+
+  --token-info: #1D4ED8;
+  --token-info-bg: #EFF6FF;
+  --token-info-border: #BFDBFE;
+  --token-info-text: #1E40AF;
+
+  --token-success: #15803D;
+  --token-success-bg: #F0FDF4;
+  --token-success-border: #BBF7D0;
+  --token-success-text: #166534;
+
+  --token-warning: #B45309;
+  --token-warning-bg: #FFFBEB;
+  --token-warning-border: #FDE68A;
+  --token-warning-text: #92400E;
+}
+
+.dark {
+  --token-canvas: #0B1120;
+  --token-surface: #111827;
+  --token-surface-muted: #0F172A;
+  --token-surface-hover: #1E293B;
+  --token-border: #1F2937;
+  --token-border-strong: #334155;
+  --token-text: #F1F5F9;
+  --token-text-muted: #94A3B8;
+
+  /* Primary button fill stays #DC2626 with white text; #F87171 strictly for text & icons */
+  --token-brand: #DC2626;
+  --token-brand-hover: #B91C1C;
+  --token-brand-soft: rgba(220, 38, 38, 0.14);
+  --token-brand-text: #F87171;
+
+  --token-danger: #DC2626;
+  --token-danger-bg: rgba(220, 38, 38, 0.14);
+  --token-danger-border: rgba(248, 113, 113, 0.35);
+  --token-danger-text: #F87171;
+
+  --token-info: #2563EB;
+  --token-info-bg: rgba(37, 99, 235, 0.14);
+  --token-info-border: rgba(96, 165, 250, 0.35);
+  --token-info-text: #93C5FD;
+
+  --token-success: #16A34A;
+  --token-success-bg: rgba(22, 163, 74, 0.14);
+  --token-success-border: rgba(74, 222, 128, 0.32);
+  --token-success-text: #86EFAC;
+
+  --token-warning: #D97706;
+  --token-warning-bg: rgba(217, 119, 6, 0.14);
+  --token-warning-border: rgba(251, 191, 36, 0.35);
+  --token-warning-text: #FCD34D;
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  .tabular-nums {
+    font-variant-numeric: tabular-nums;
+  }
+
+  .dark input[type="date"],
+  .dark input[type="time"] {
+    color-scheme: dark;
+  }
+}
+
+/* Custom sleek scrollbars for light & dark mode */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #cbd5e1;
+  border-radius: 9999px;
+}
+
+.dark ::-webkit-scrollbar-thumb {
+  background: #334155;
+}
+
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+.pb-safe {
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+}
+
+@keyframes dkriuk-spin-pulse {
+  0% { transform: rotate(0deg) scale(1); }
+  50% { transform: rotate(180deg) scale(1.06); }
+  100% { transform: rotate(360deg) scale(1); }
+}
+
+@keyframes dkriuk-ring-spin {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(-360deg); }
+}
+
+.animate-dkriuk-logo {
+  animation: dkriuk-spin-pulse 1.3s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+}
+
+.animate-dkriuk-ring {
+  animation: dkriuk-ring-spin 1.8s linear infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-dkriuk-logo,
+  .animate-dkriuk-ring {
+    animation: none;
+  }
+}

@@ -4,12 +4,12 @@ export const SHOW_QUICK_LOGIN_LIST = true;
 export const LOCK_REQUESTER_TO_LOGIN_USER = true;
 
 export const FIREBASE_CONFIG = {
-  apiKey: "AIzaSyCy2Dti2U-xfuKr2W6gFm1lB4gHnuehzrg",
-  authDomain: "raja-rasa-expense-2b771.firebaseapp.com",
-  projectId: "raja-rasa-expense-2b771",
-  storageBucket: "raja-rasa-expense-2b771.firebasestorage.app",
-  messagingSenderId: "212587103330",
-  appId: "1:212587103330:web:36fa58ef09ab33e0cafd3b"
+  apiKey: import.meta.env.VITE_FIREBASE_API_KEY || "",
+  authDomain: import.meta.env.VITE_FIREBASE_AUTH_DOMAIN || "",
+  projectId: import.meta.env.VITE_FIREBASE_PROJECT_ID || "",
+  storageBucket: import.meta.env.VITE_FIREBASE_STORAGE_BUCKET || "",
+  messagingSenderId: import.meta.env.VITE_FIREBASE_MESSAGING_SENDER_ID || "",
+  appId: import.meta.env.VITE_FIREBASE_APP_ID || ""
 };
 
 export const UNIT_TYPES = [
